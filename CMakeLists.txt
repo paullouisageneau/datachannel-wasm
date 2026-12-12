@@ -10,7 +10,7 @@ if(NOT EMSCRIPTEN)
 endif()
 
 set(WASM_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/wasm/src)
-set(DATACHANNELS_SRC
+set(DATACHANNEL_SRC
 	${WASM_SRC_DIR}/candidate.cpp
 	${WASM_SRC_DIR}/channel.cpp
 	${WASM_SRC_DIR}/configuration.cpp
@@ -20,7 +20,7 @@ set(DATACHANNELS_SRC
 	${WASM_SRC_DIR}/peerconnection.cpp
 	${WASM_SRC_DIR}/websocket.cpp)
 
-add_library(datachannel-wasm STATIC ${DATACHANNELS_SRC})
+add_library(datachannel-wasm STATIC ${DATACHANNEL_SRC})
 set_target_properties(datachannel-wasm PROPERTIES
 	VERSION ${PROJECT_VERSION}
 	CXX_STANDARD 17)
