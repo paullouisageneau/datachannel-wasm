@@ -93,7 +93,7 @@
 					var byteArray = new Uint8Array(evt.data);
 					var size = byteArray.byteLength;
 					var pBuffer = _malloc(size);
-					var heapBytes = new Uint8Array(Module['HEAPU8'].buffer, pBuffer, size);
+					var heapBytes = {{{ makeHEAPView('U8', 'pBuffer', 'pBuffer + size') }}};
 					heapBytes.set(byteArray);
 					var userPointer = webSocket.rtcUserPointer || 0;
 					{{{ makeDynCall('viii', 'messageCallback') }}} (pBuffer, size, userPointer);
@@ -112,7 +112,7 @@
 			var webSocket = WEBSOCKET.map[ws];
 			if(webSocket.readyState != 1) return -1;
 			if(size >= 0) {
-				var heapBytes = new Uint8Array(Module['HEAPU8'].buffer, pBuffer, size);
+				var heapBytes = {{{ makeHEAPView('U8', 'pBuffer', 'pBuffer + size') }}};
 				if(heapBytes.buffer instanceof ArrayBuffer) {
 					webSocket.send(heapBytes);
 				} else {

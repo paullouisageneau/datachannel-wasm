@@ -174,13 +174,13 @@
 			if(!window.RTCPeerConnection) return 0;
 			var iceServers = [];
 			for(var i = 0; i < nIceServers; ++i) {
-				var heap = Module['HEAPU32'];
-				var pUrl = heap[pUrls/heap.BYTES_PER_ELEMENT + i];
-				var url = UTF8ToString(pUrl);
-				var pUsername = heap[pUsernames/heap.BYTES_PER_ELEMENT + i];
-				var username = UTF8ToString(pUsername);
-				var pPassword = heap[pPasswords/heap.BYTES_PER_ELEMENT + i];
-				var password = UTF8ToString(pPassword);
+				var offset = i * {{{ POINTER_SIZE }}};
+        var pUrl = {{{ makeGetValue('pUrls', 'offset', '*') }}};
+        var url = UTF8ToString(pUrl);
+        var pUsername = {{{ makeGetValue('pUsernames', 'offset', '*') }}};
+        var username = UTF8ToString(pUsername);
+        var pPassword = {{{ makeGetValue('pPasswords', 'offset', '*') }}};
+        var password = UTF8ToString(pPassword);
 				if (username == "") {
 					iceServers.push({
 						urls: [url],
@@ -425,7 +425,7 @@
 					var byteArray = new Uint8Array(evt.data);
 					var size = byteArray.length;
 					var pBuffer = _malloc(size);
-					var heapBytes = new Uint8Array(Module['HEAPU8'].buffer, pBuffer, size);
+					var heapBytes = {{{ makeHEAPView('U8', 'pBuffer', 'pBuffer + size') }}};
 					heapBytes.set(byteArray);
 					{{{ makeDynCall('viii', 'messageCallback') }}} (pBuffer, size, userPointer);
 					_free(pBuffer);
@@ -466,7 +466,7 @@
 			var dataChannel = WEBRTC.dataChannelsMap[dc];
 			if(dataChannel.readyState != 'open') return -1;
 			if(size >= 0) {
-				var heapBytes = new Uint8Array(Module['HEAPU8'].buffer, pBuffer, size);
+				var heapBytes = {{{ makeHEAPView('U8', 'pBuffer', 'pBuffer + size') }}};
 				if(heapBytes.buffer instanceof ArrayBuffer) {
 					dataChannel.send(heapBytes);
 				} else {
