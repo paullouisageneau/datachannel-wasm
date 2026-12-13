@@ -168,12 +168,12 @@
 			var iceServers = [];
 			for(var i = 0; i < nIceServers; ++i) {
 				var offset = i * {{{ POINTER_SIZE }}};
-        var pUrl = {{{ makeGetValue('pUrls', 'offset', '*') }}};
-        var url = UTF8ToString(pUrl);
-        var pUsername = {{{ makeGetValue('pUsernames', 'offset', '*') }}};
-        var username = UTF8ToString(pUsername);
-        var pPassword = {{{ makeGetValue('pPasswords', 'offset', '*') }}};
-        var password = UTF8ToString(pPassword);
+				var pUrl = {{{ makeGetValue('pUrls', 'offset', '*') }}};
+				var url = UTF8ToString(pUrl);
+				var pUsername = {{{ makeGetValue('pUsernames', 'offset', '*') }}};
+				var username = UTF8ToString(pUsername);
+				var pPassword = {{{ makeGetValue('pPasswords', 'offset', '*') }}};
+				var password = UTF8ToString(pPassword);
 				if (username == "") {
 					iceServers.push({
 						urls: [url],
