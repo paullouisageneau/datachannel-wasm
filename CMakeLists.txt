@@ -25,14 +25,14 @@ set_target_properties(datachannel-wasm PROPERTIES
 	VERSION ${PROJECT_VERSION}
 	CXX_STANDARD 17)
 
-target_include_directories(datachannel-wasm PUBLIC
-	${CMAKE_CURRENT_SOURCE_DIR}/wasm/include)
-target_include_directories(datachannel-wasm PRIVATE
-	${CMAKE_CURRENT_SOURCE_DIR}/wasm/include/rtc)
+target_include_directories(datachannel-wasm
+	PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/wasm/include
+	PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/wasm/include/rtc)
 
 target_link_options(datachannel-wasm PUBLIC
 	"SHELL:--js-library \"${CMAKE_CURRENT_SOURCE_DIR}/wasm/js/webrtc.js\""
 	"SHELL:--js-library \"${CMAKE_CURRENT_SOURCE_DIR}/wasm/js/websocket.js\"")
+
 set_property(TARGET datachannel-wasm PROPERTY INTERFACE_LINK_DEPENDS
 	${CMAKE_CURRENT_SOURCE_DIR}/wasm/js/webrtc.js
 	${CMAKE_CURRENT_SOURCE_DIR}/wasm/js/websocket.js)
