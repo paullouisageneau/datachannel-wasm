@@ -482,5 +482,5 @@
 	};
 
 	autoAddDeps(WebRTC, '$WEBRTC');
-	mergeInto(LibraryManager.library, WebRTC);
+	addToLibrary(WebRTC);
 })();
