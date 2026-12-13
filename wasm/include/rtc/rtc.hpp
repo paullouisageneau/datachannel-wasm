@@ -23,11 +23,11 @@
 #ifndef RTC_H
 #define RTC_H
 
-#include "common.hpp"
-#include "global.hpp"
+#include "common.hpp" // IWYU pragma: export
+#include "global.hpp" // IWYU pragma: export
 
-#include "datachannel.hpp"
-#include "peerconnection.hpp"
-#include "websocket.hpp"
+#include "datachannel.hpp" // IWYU pragma: export
+#include "peerconnection.hpp" // IWYU pragma: export
+#include "websocket.hpp" // IWYU pragma: export
 
 #endif // RTC_H

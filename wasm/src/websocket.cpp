@@ -24,8 +24,7 @@
 
 #include <emscripten/emscripten.h>
 
-#include <exception>
-#include <memory>
+#include <iostream>
 
 extern "C" {
 extern int wsCreateWebSocket(const char *url);
