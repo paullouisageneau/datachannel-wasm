@@ -31,8 +31,6 @@
 #include "reliability.hpp"
 
 #include <functional>
-#include <optional>
-#include <variant>
 
 namespace rtc {
 

@@ -25,8 +25,6 @@
 #include <emscripten/emscripten.h>
 
 #include <chrono>
-#include <exception>
-#include <stdexcept>
 
 extern "C" {
 extern void rtcDeleteDataChannel(int dc);
@@ -46,8 +44,6 @@ extern void rtcSetUserPointer(int i, void *ptr);
 }
 
 namespace rtc {
-
-using std::function;
 
 void DataChannel::OpenCallback(void *ptr) {
 	DataChannel *d = static_cast<DataChannel *>(ptr);
